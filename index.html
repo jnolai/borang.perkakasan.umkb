@@ -180,7 +180,6 @@
                 background-color: transparent !important;
             }
 
-            /* Sembunyikan ikon kalendar semasa mencetak untuk kekemasan */
             input[type="date"]::-webkit-calendar-picker-indicator {
                 display: none;
                 -webkit-appearance: none;
@@ -220,7 +219,7 @@
                     <h1 class="text-sm sm:text-base font-bold text-slate-800 leading-tight">Sistem Borang Digital Pinjaman Komputer (UMKB)</h1>
                     <p id="connectionStatus" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-amber-400 inline-block animate-pulse"></span>
-                        Menyambung ke pangkalan data...
+                        Menyambung ke tab ASET Google Sheet...
                     </p>
                 </div>
             </div>
@@ -241,7 +240,7 @@
         <div id="formActionBar" class="px-3 sm:px-4 py-2.5 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
             <div id="editingModeBanner" class="flex items-center gap-2 text-xs">
                 <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Mod: Borang Baru</span>
-                <span class="text-slate-500 hidden sm:inline">Pilih Komputer tersedia &amp; tandatangan penerimaan.</span>
+                <span class="text-slate-500 hidden sm:inline">Pilih Komputer tersedia dari tab ASET &amp; tandatangan penerimaan.</span>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
@@ -446,7 +445,7 @@
             </div>
         </section>
 
-        <!-- Pilihan Komputer Pinjaman (Disembunyikan semasa cetakan) -->
+        <!-- Pilihan Komputer Pinjaman (Dibaca terus dari Tab ASET Google Sheet) - Disembunyikan semasa cetakan -->
         <div class="no-print mb-2.5 p-2.5 bg-blue-50/80 border border-blue-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-1.5 text-blue-900 font-semibold shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -456,9 +455,9 @@
             </div>
             <div class="flex-1 min-w-[260px] flex items-center gap-1.5">
                 <select id="devicePresetSelect" onchange="applyDevicePreset(this.value, false)" class="w-full bg-white border border-blue-300 text-slate-800 rounded-md px-3 py-1.5 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer uppercase">
-                    <option value="">-- SILA PILIH KOMPUTER / ATAU ISI MANUAL --</option>
+                    <option value="">-- MEMUATKAN SENARAI DARI TAB ASET... --</option>
                 </select>
-                <button type="button" onclick="syncAllFromSheetNow(true)" title="Muat semula data terkini dari Google Sheet" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-semibold cursor-pointer shrink-0">🔄</button>
+                <button type="button" onclick="syncAllFromSheetNow(true)" title="Muat semula senarai aset terkini dari Google Sheet (Tab ASET)" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-semibold cursor-pointer shrink-0">🔄</button>
             </div>
             <div id="deviceAvailabilityHint" class="w-full text-[11px] text-slate-600 hidden"></div>
         </div>
@@ -489,7 +488,7 @@ UMKB DBKL</textarea>
                                 <div class="flex flex-wrap items-center">
                                     <span class="w-44 font-medium">NO. SIRI PENDAFTARAN</span>
                                     <span class="mr-1.5">:</span>
-                                    <input type="text" id="devNoPendaftaran" value="" placeholder="CTH: DBKL/JKEW/01/C/2026/01" class="flex-1 font-bold bg-transparent outline-none focus:bg-blue-50 px-1 rounded">
+                                    <input type="text" id="devNoPendaftaran" value="" placeholder="CTH: DBKL/JKEW/01/PC/2025/01" class="flex-1 font-bold bg-transparent outline-none focus:bg-blue-50 px-1 rounded">
                                 </div>
                                 <div class="flex flex-wrap items-center">
                                     <span class="w-44 font-medium">NO. SIRI ASET / S/N</span>
@@ -499,12 +498,12 @@ UMKB DBKL</textarea>
                                 <div class="flex flex-wrap items-center">
                                     <span class="w-44 font-medium">SPESIFIKASI (CPU/RAM)</span>
                                     <span class="mr-1.5">:</span>
-                                    <input type="text" id="devSpec" value="" placeholder="CTH: INTEL CORE I5, 16GB RAM, 512GB SSD" class="flex-1 font-bold bg-transparent outline-none focus:bg-blue-50 px-1 rounded">
+                                    <input type="text" id="devSpec" value="" placeholder="CTH: INTEL CORE I5 / 16GB RAM / 512GB SSD" class="flex-1 font-bold bg-transparent outline-none focus:bg-blue-50 px-1 rounded">
                                 </div>
                                 <div class="flex flex-wrap items-center">
                                     <span class="w-44 font-medium">ALAMAT MAC / AKSESORI</span>
                                     <span class="mr-1.5">:</span>
-                                    <input type="text" id="devMacAcc" value="" placeholder="CTH: CHARGER, MOUSE, BEG, MAC: XX:XX:XX" class="flex-1 font-bold bg-transparent outline-none focus:bg-blue-50 px-1 rounded">
+                                    <input type="text" id="devMacAcc" value="" placeholder="CTH: ADAPTER CHARGER + BEG + MOUSE" class="flex-1 font-bold bg-transparent outline-none focus:bg-blue-50 px-1 rounded">
                                 </div>
                             </div>
                         </td>
@@ -882,8 +881,8 @@ UMKB DBKL</textarea>
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">Simpan Automatik ke Google Sheet</h3>
-                        <p class="text-xs text-slate-500">Hantar setiap rekod pinjaman &amp; pemulangan komputer ke tab REKOD_KOMPUTER.</p>
+                        <h3 class="text-base font-bold text-slate-900">Simpan &amp; Baca Automatik ke Google Sheet</h3>
+                        <p class="text-xs text-slate-500">Membaca senarai perkakasan dari tab <strong>ASET</strong> &amp; menyimpan rekod ke tab <strong>REKOD_KOMPUTER</strong>.</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeGoogleSheetModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">✕</button>
@@ -893,16 +892,15 @@ UMKB DBKL</textarea>
                 <div>
                     <label for="googleSheetWebhookUrl" class="block font-semibold text-slate-800 mb-1">URL Web App Google Apps Script:</label>
                     <input type="url" id="googleSheetWebhookUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 text-xs">
-                    <p class="text-[11px] text-slate-500 mt-1">Setiap kali <strong>Simpan Rekod</strong> diklik, rekod akan dihantar ke tab <strong>REKOD_KOMPUTER</strong> dalam Google Sheet anda.</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Borang akan membaca senarai komputer daripada tab <strong>ASET</strong> dan mengemaskini status pinjaman secara automatik.</p>
                 </div>
 
                 <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                    <summary class="font-semibold text-blue-700 cursor-pointer select-none">Panduan &amp; Kod Google Apps Script Komputer (Klik untuk buka)</summary>
+                    <summary class="font-semibold text-blue-700 cursor-pointer select-none">Panduan &amp; Kod Google Apps Script (Baca Tab ASET)</summary>
                     <ol class="list-decimal list-inside space-y-1 mt-2 text-[11px] text-slate-600 leading-relaxed">
-                        <li>Buka <strong>Google Sheets</strong> &rarr; klik menu <strong>Extensions &gt; Apps Script</strong>.</li>
-                        <li>Padam kod sedia ada dan tampal kod di bawah, kemudian klik <strong>Save</strong>.</li>
-                        <li>Klik <strong>Deploy &gt; New deployment &gt; Web app</strong>.</li>
-                        <li>Tetapkan <em>Execute as</em>: <strong>Me</strong> dan <em>Who has access</em>: <strong>Anyone</strong>, kemudian salin <strong>Web app URL</strong> ke ruangan di atas.</li>
+                        <li>Buka <strong>Google Sheets</strong> &rarr; pastikan terdapat tab bernama <strong>ASET</strong> (lajur: BIL, ID KOMPUTER / HOST, NO. SIRI PENDAFTARAN, NO. SIRI ASET / S/N, SPESIFIKASI (CPU/RAM), ALAMAT MAC / AKSESORI, STATUS SEMASA, PEMINJAM / CATATAN).</li>
+                        <li>Klik <strong>Extensions &gt; Apps Script</strong>, tampal kod di bawah dan klik <strong>Save</strong>.</li>
+                        <li>Klik <strong>Deploy &gt; Manage deployments</strong> (atau <strong>New deployment</strong>) &rarr; pastikan <em>Execute as</em>: <strong>Me</strong> dan <em>Who has access</em>: <strong>Anyone</strong>.</li>
                     </ol>
                     <div class="mt-2 relative">
                         <pre id="appsScriptCodeBlock" class="bg-slate-900 text-emerald-300 p-2.5 rounded-lg text-[10px] overflow-x-auto leading-normal">function getTargetSheet(ss) {
@@ -913,12 +911,74 @@ UMKB DBKL</textarea>
   return sheet;
 }
 
+function getAsetKomputer(ss) {
+  var asetSheet = ss.getSheetByName("ASET");
+  if (!asetSheet) return [];
+  var lastRow = asetSheet.getLastRow();
+  if (lastRow &lt;= 1) return [];
+  var data = asetSheet.getRange(2, 1, lastRow - 1, Math.max(asetSheet.getLastColumn(), 8)).getDisplayValues();
+  return data.map(function(r) {
+    return {
+      bil: String(r[0] || "").trim(),
+      terminal: String(r[1] || "").trim(),
+      noPendaftaran: String(r[2] || "").trim(),
+      sn: String(r[3] || "").replace(/^'/, "").trim(),
+      spec: String(r[4] || "").trim(),
+      macAcc: String(r[5] || "").trim(),
+      sheetStatus: String(r[6] || "").trim(),
+      sheetBorrower: String(r[7] || "").trim()
+    };
+  }).filter(function(d) { return d.terminal !== "" &amp;&amp; d.terminal !== "-"; });
+}
+
+function syncStatusToAsetSheet(ss, hostId, sn, status, namaPemohon, tarikhPinjam, tarikhPulang) {
+  var asetSheet = ss.getSheetByName("ASET");
+  if (!asetSheet) return;
+  var lastRow = asetSheet.getLastRow();
+  if (lastRow &lt;= 1) return;
+  if (asetSheet.getLastColumn() &lt; 8) {
+    asetSheet.getRange(1, 7, 1, 2).setValues([["STATUS SEMASA", "PEMINJAM / CATATAN"]]).setFontWeight("bold").setBackground("#e2e8f0");
+  }
+  var data = asetSheet.getRange(2, 1, lastRow - 1, 4).getDisplayValues();
+  var targetHost = String(hostId || "").trim().toUpperCase();
+  var targetSn = String(sn || "").replace(/^'/, "").trim().toUpperCase();
+  for (var i = 0; i &lt; data.length; i++) {
+    var rowHost = String(data[i][1] || "").trim().toUpperCase();
+    var rowSn = String(data[i][3] || "").replace(/^'/, "").trim().toUpperCase();
+    if ((targetHost &amp;&amp; rowHost === targetHost) || (targetSn &amp;&amp; targetSn !== "-" &amp;&amp; rowSn === targetSn)) {
+      var infoText = status === "Telah Dipulangkan"
+        ? "TERSEDIA (Dipulangkan: " + (tarikhPulang || "-") + ")"
+        : (namaPemohon || "") + " (Pinjam: " + (tarikhPinjam || "-") + ")";
+      asetSheet.getRange(i + 2, 7, 1, 2).setValues([[status === "Telah Dipulangkan" ? "TERSEDIA" : status, infoText]]);
+      break;
+    }
+  }
+}
+
+function saveBase64ToDrive(base64DataUrl, fileName) {
+  if (!base64DataUrl || base64DataUrl.indexOf("data:image") !== 0) return base64DataUrl || "";
+  try {
+    var parts = base64DataUrl.split(",");
+    var mimeType = parts[0].match(/:(.*?);/)[1];
+    var bytes = Utilities.base64Decode(parts[1]);
+    var blob = Utilities.newBlob(bytes, mimeType, fileName);
+    var folders = DriveApp.getFoldersByName("UMKB_KOMPUTER_LAMPIRAN");
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder("UMKB_KOMPUTER_LAMPIRAN");
+    var file = folder.createFile(blob);
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return "https://lh3.googleusercontent.com/d/" + file.getId();
+  } catch (err) {
+    return base64DataUrl.length &lt; 45000 ? base64DataUrl : "";
+  }
+}
+
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = getTargetSheet(ss);
+  var computers = getAsetKomputer(ss);
   var lastRow = sheet.getLastRow();
   if (lastRow &lt;= 1) {
-    return ContentService.createTextOutput(JSON.stringify({ records: [] })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({ records: [], computers: computers })).setMimeType(ContentService.MimeType.JSON);
   }
   var maxCols = Math.max(sheet.getLastColumn(), 27);
   var data = sheet.getRange(2, 1, lastRow - 1, maxCols).getDisplayValues();
@@ -958,24 +1018,7 @@ function doGet(e) {
       source: "GoogleSheet"
     };
   }).filter(function(rec) { return rec.id !== "" || rec.namaPemohon !== ""; });
-  return ContentService.createTextOutput(JSON.stringify({ records: records.reverse() })).setMimeType(ContentService.MimeType.JSON);
-}
-
-function saveBase64ToDrive(base64DataUrl, fileName) {
-  if (!base64DataUrl || base64DataUrl.indexOf("data:image") !== 0) return base64DataUrl || "";
-  try {
-    var parts = base64DataUrl.split(",");
-    var mimeType = parts[0].match(/:(.*?);/)[1];
-    var bytes = Utilities.base64Decode(parts[1]);
-    var blob = Utilities.newBlob(bytes, mimeType, fileName);
-    var folders = DriveApp.getFoldersByName("UMKB_KOMPUTER_LAMPIRAN");
-    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder("UMKB_KOMPUTER_LAMPIRAN");
-    var file = folder.createFile(blob);
-    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-    return "https://lh3.googleusercontent.com/d/" + file.getId();
-  } catch (err) {
-    return base64DataUrl.length &lt; 45000 ? base64DataUrl : "";
-  }
+  return ContentService.createTextOutput(JSON.stringify({ records: records.reverse(), computers: computers })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
@@ -988,6 +1031,8 @@ function doPost(e) {
       var delIds = sheet.getRange(2, 1, delLastRow - 1, 1).getValues();
       for (var d = 0; d &lt; delIds.length; d++) {
         if (delIds[d][0] === data.recordId) {
+          var rowInfo = sheet.getRange(d + 2, 7, 1, 3).getDisplayValues()[0];
+          syncStatusToAsetSheet(ss, rowInfo[0], rowInfo[2], "Telah Dipulangkan", "", "", "Rekod Dipadam");
           sheet.deleteRow(d + 2);
           return ContentService.createTextOutput(JSON.stringify({result: "deleted"})).setMimeType(ContentService.MimeType.JSON);
         }
@@ -1025,6 +1070,7 @@ function doPost(e) {
     data.tarikhPinjam, data.tarikhPulang, data.namaPemulang, data.tarikhPemulang, data.ulasanUmkm,
     cardPenerimaUrl, cardPemulangUrl, sig1Url, sig2Url, sig3Url, sig4Url
   ];
+  syncStatusToAsetSheet(ss, data.devTerminal, data.devSn, data.status, data.namaPemohon, data.tarikhPinjam, data.tarikhPulang || data.tarikhPemulang);
   var lastRow = sheet.getLastRow();
   if (data.recordId &amp;&amp; lastRow &gt; 1) {
     var ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
@@ -1051,7 +1097,7 @@ function doPost(e) {
                         📄 Templat Kosong
                     </button>
                     <button type="button" onclick="fetchRecordsFromGoogleSheet(true)" class="px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg cursor-pointer">
-                        🔄 Muat Dari Sheet
+                        🔄 Muat Dari Tab ASET
                     </button>
                     <button type="button" onclick="exportAllToCsv()" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">
                         ⬇ Eksport Rekod
@@ -1082,6 +1128,9 @@ function doPost(e) {
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        // URL Web App Lalai Anda
+        const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzfRZi0QJJ01eygf1jifrUVentAnLnITgHmKEpNUY0J6I-lGe0z1mrt-a5yImfjnxgS/exec';
 
         // =========================================================================
         // KAWALAN AKSES ADMIN
@@ -1171,14 +1220,15 @@ function doPost(e) {
         let customLogoDataUrl = '';
         let cardPenerimaDataUrl = '';
         let cardPemulangDataUrl = '';
-        let googleSheetWebhookUrl = localStorage.getItem('umkb_pc_google_sheet_url') || '';
+        let googleSheetWebhookUrl = localStorage.getItem('umkb_pc_google_sheet_url') || DEFAULT_WEB_APP_URL;
         let autoSyncIntervalId = null;
         let syncCountdownSeconds = 60;
         let isSyncingNow = false;
         let lastSyncTimeStr = '';
+        let asetSheetLoaded = false;
 
         // =========================================================================
-        // SENARAI CONTOH ASET KOMPUTER UMKB (BOLEH DIUBAH ATAU DIISI MANUAL)
+        // DATA SANDARAN TEMPATAN (AKAN DIGANTI TERUS OLEH DATA DARI TAB 'ASET')
         // =========================================================================
         const MASTER_COMPUTERS = [
             {
@@ -1220,6 +1270,14 @@ function doPost(e) {
                 sn: "SN-PC-UMKB-005",
                 spec: "INTEL CORE I5 / 16GB RAM / 512GB SSD",
                 macAcc: "ADAPTER CHARGER + BEG + MOUSE"
+            },
+            {
+                terminal: "PC-UMKB-06",
+                perantiNama: "KOMPUTER RIBA\n(LAPTOP)\nUMKB DBKL",
+                noPendaftaran: "DBKL/JKEW/01/PC/2025/06",
+                sn: "SN-PC-UMKB-006",
+                spec: "INTEL CORE I7 / 32GB RAM / 1TB SSD",
+                macAcc: "ADAPTER CHARGER + BEG + MOUSE + HDMI"
             }
         ];
 
@@ -1237,7 +1295,9 @@ function doPost(e) {
                     devNoPendaftaran: d.noPendaftaran || '',
                     devSn: d.sn || '',
                     devSpec: d.spec || '',
-                    devMacAcc: d.macAcc || ''
+                    devMacAcc: d.macAcc || '',
+                    sheetStatus: d.sheetStatus || '',
+                    sheetBorrower: d.sheetBorrower || ''
                 };
             });
         }
@@ -1266,7 +1326,7 @@ function doPost(e) {
             if (googleSheetWebhookUrl) {
                 await fetchRecordsFromGoogleSheet(notify);
             } else if (notify) {
-                showToast('Tiada URL Google Sheet ditetapkan. Rekod tempatan / Firebase aktif.');
+                showToast('Tiada URL Google Sheet ditetapkan.');
             }
         };
 
@@ -1676,11 +1736,12 @@ function doPost(e) {
 
             if (connected) {
                 const syncText = isSyncingNow
-                    ? 'Menyegerak...'
+                    ? 'Membaca Tab ASET...'
                     : (lastSyncTimeStr ? `${lastSyncTimeStr} • Seterusnya: ${syncCountdownSeconds}s` : `Auto-Sync: ${syncCountdownSeconds}s`);
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full ${isSyncingNow ? 'bg-blue-500 animate-ping' : 'bg-emerald-500 animate-pulse'} inline-block"></span> Senarai Komputer (${asetCount} Unit) • <strong class="text-emerald-700">Google Sheet Aktif</strong> <span class="text-slate-400 text-[11px]">(${syncText})</span>`;
+                const sourceLabel = asetSheetLoaded ? `Tab ASET (${asetCount} Perkakasan)` : `Aset (${asetCount} Unit)`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full ${isSyncingNow ? 'bg-blue-500 animate-ping' : 'bg-emerald-500 animate-pulse'} inline-block"></span> ${sourceLabel} • <strong class="text-emerald-700">Google Sheet Aktif</strong> <span class="text-slate-400 text-[11px]">(${syncText})</span>${adminLinkHtml}`;
             } else {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> <strong class="text-slate-700">Modul Pinjaman Komputer (${asetCount} Preset)</strong>${adminLinkHtml}`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> <strong class="text-slate-700">Modul Pinjaman Komputer (${asetCount} Preset)</strong>${adminLinkHtml}`;
             }
         }
 
@@ -1717,10 +1778,35 @@ function doPost(e) {
             isSyncingNow = true;
             updateSheetConnectionBadge(true);
             try {
-                if (notify) showToast('Menyegerakkan rekod komputer dari Google Sheet...');
+                if (notify) showToast('Membaca senarai perkakasan dari tab ASET Google Sheet...');
                 const cacheBustUrl = googleSheetWebhookUrl + (googleSheetWebhookUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
                 const response = await fetch(cacheBustUrl, { method: 'GET', cache: 'no-store' });
                 const result = await response.json();
+
+                // Sokong kedua-dua nama array JSON: result.computers atau result.devices (dari tab ASET)
+                const sheetAssetList = Array.isArray(result.computers)
+                    ? result.computers
+                    : (Array.isArray(result.devices) ? result.devices : []);
+
+                if (sheetAssetList.length > 0) {
+                    MASTER_COMPUTERS.length = 0;
+                    sheetAssetList.forEach(d => {
+                        MASTER_COMPUTERS.push({
+                            terminal: d.terminal || d.host || '',
+                            perantiNama: d.perantiNama || 'KOMPUTER RIBA\n(LAPTOP)\nUMKB DBKL',
+                            noPendaftaran: d.noPendaftaran || '',
+                            sn: d.sn || '',
+                            spec: d.spec || d.imei || '',
+                            macAcc: d.macAcc || d.sim || '',
+                            sheetStatus: d.sheetStatus || '',
+                            sheetBorrower: d.sheetBorrower || ''
+                        });
+                    });
+                    asetSheetLoaded = true;
+                    rebuildDevicePresetsMap();
+                    populatePresetDropdowns();
+                }
+
                 if (result && Array.isArray(result.records)) {
                     const mapById = new Map();
                     allRecords.forEach(item => mapById.set(item.id, item));
@@ -1744,16 +1830,20 @@ function doPost(e) {
                         }
                     });
                     allRecords = Array.from(mapById.values());
-                    lastSyncTimeStr = 'Segerak: ' + new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                    syncCountdownSeconds = 60;
                     document.getElementById('recordCountBadge').textContent = allRecords.length;
-                    updateDeviceAvailabilityOptions();
-                    renderRecordsList();
-                    if (notify) showToast(`Berjaya memuatkan ${result.records.length} rekod dari Google Sheet!`);
+                }
+
+                lastSyncTimeStr = 'Segerak: ' + new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                syncCountdownSeconds = 60;
+                updateDeviceAvailabilityOptions();
+                renderRecordsList();
+
+                if (notify) {
+                    showToast(`Berjaya memuatkan ${sheetAssetList.length} perkakasan dari tab ASET!`);
                 }
             } catch (err) {
                 console.warn('Tidak dapat membaca GET daripada Google Sheet:', err);
-                if (notify) showToast('Gagal membaca dari Google Sheet. Pastikan kod doGet telah di-deploy.');
+                if (notify) showToast('Gagal membaca tab ASET dari Google Sheet. Pastikan Apps Script telah di-deploy sebagai Anyone.');
             } finally {
                 isSyncingNow = false;
                 updateSheetConnectionBadge(Boolean(googleSheetWebhookUrl));
@@ -1908,7 +1998,7 @@ function doPost(e) {
             } else {
                 banner.innerHTML = `
                     <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Mod: Borang Baru</span>
-                    <span class="text-slate-500 hidden sm:inline">Pilih Komputer tersedia &amp; tandatangan penerimaan.</span>
+                    <span class="text-slate-500 hidden sm:inline">Pilih Komputer tersedia dari tab ASET &amp; tandatangan penerimaan.</span>
                 `;
                 btnText.textContent = "Simpan Rekod Pinjaman";
             }
@@ -2570,7 +2660,7 @@ function doPost(e) {
             const normSn = normalizeDeviceCode(sn);
             const normTerm = normalizeTerminalId(terminal);
 
-            return allRecords.find(rec => {
+            const activeFromRecords = allRecords.find(rec => {
                 if (currentEditingId && rec.id === currentEditingId) return false;
                 if (isRecordReturned(rec)) return false;
 
@@ -2581,7 +2671,19 @@ function doPost(e) {
                 if (normSn && normSn !== '-' && recSn && normSn === recSn) return true;
 
                 return false;
-            }) || null;
+            });
+            if (activeFromRecords) return activeFromRecords;
+
+            // Semak juga status semasa daripada tab ASET
+            const preset = normTerm && devicePresets[normTerm] ? devicePresets[normTerm] : null;
+            if (preset && String(preset.sheetStatus || '').toUpperCase().includes('PINJAM') && !currentEditingId) {
+                return {
+                    namaPemohon: preset.sheetBorrower || 'PEMINJAM (TAB ASET)',
+                    devSn: preset.devSn,
+                    devTerminal: preset.devTerminal
+                };
+            }
+            return null;
         }
 
         function findPresetKeyByDevice(sn, terminal) {
@@ -2817,6 +2919,9 @@ function doPost(e) {
         renderRecordsList();
         startAutoSyncTimer();
         initFirebase();
+        if (googleSheetWebhookUrl) {
+            fetchRecordsFromGoogleSheet(false);
+        }
     </script>
 </body>
 </html>
